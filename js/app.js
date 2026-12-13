@@ -1,0 +1,18 @@
+/* Product Lab routing. Override mode or pagesRoot here if your host changes. */
+const LAB_CONFIG={mode:"auto",owner:"richardsyops",hubRepository:"december-projects-hub",pagesRoot:"https://richardsyops.github.io/",localSiblingPath:"../"};
+const local=location.protocol==="file:"||["localhost","127.0.0.1"].includes(location.hostname);
+const localMode=LAB_CONFIG.mode==="local"||(LAB_CONFIG.mode==="auto"&&local);
+const route=repo=>localMode?LAB_CONFIG.localSiblingPath+repo+"/":LAB_CONFIG.pagesRoot+repo+"/";
+document.querySelectorAll("[data-product-link]").forEach(a=>a.href=route(a.dataset.productLink));
+const root=document.documentElement,themeButton=document.querySelector(".theme-toggle"),themeKey="product-lab-theme";
+let theme="dark";try{theme=localStorage.getItem(themeKey)||"dark"}catch(e){}root.dataset.theme=theme==="light"?"light":"dark";
+function paintTheme(){const light=root.dataset.theme==="light";themeButton.setAttribute("aria-label",light?"Switch to dark theme":"Switch to light theme");themeButton.innerHTML='<i data-lucide="'+(light?"moon":"sun")+'"></i>';if(window.lucide)lucide.createIcons()}
+themeButton.addEventListener("click",()=>{root.dataset.theme=root.dataset.theme==="dark"?"light":"dark";try{localStorage.setItem(themeKey,root.dataset.theme)}catch(e){}paintTheme()});paintTheme();
+const cards=[...document.querySelectorAll(".product")],filters=[...document.querySelectorAll("[data-filter]")],search=document.querySelector("#search");let selected="all";
+function filterCards(){let shown=0;const query=search.value.trim().toLowerCase();cards.forEach(card=>{const ok=(selected==="all"||card.dataset.category===selected)&&(!query||(card.dataset.search+" "+card.textContent).toLowerCase().includes(query));card.hidden=!ok;if(ok)shown++});document.querySelector("#visible-count").textContent=String(shown).padStart(2,"0");document.querySelector("#empty").hidden=shown>0}
+filters.forEach(button=>button.addEventListener("click",()=>{selected=button.dataset.filter;filters.forEach(item=>{const active=item===button;item.classList.toggle("active",active);item.setAttribute("aria-pressed",String(active))});filterCards()}));search.addEventListener("input",filterCards);
+document.addEventListener("keydown",event=>{if(event.key==="/"&&!["INPUT","TEXTAREA"].includes(document.activeElement.tagName)){event.preventDefault();search.focus()}if(event.key==="Escape"&&document.activeElement===search){search.value="";filterCards();search.blur()}});
+const key="december-lab-notes-v2";let notes=[];try{const saved=JSON.parse(localStorage.getItem(key)||"[]");if(Array.isArray(saved))notes=saved.slice(0,12)}catch(e){}
+function renderNotes(){const host=document.querySelector("#notes");host.replaceChildren();if(!notes.length){const empty=document.createElement("p");empty.className="note";empty.textContent="No notes yet. Add the first build update.";host.append(empty)}notes.forEach(item=>{const note=document.createElement("article");note.className="note";const body=document.createElement("div");body.textContent=item.text;const time=document.createElement("time");time.dateTime=item.date;time.textContent=new Date(item.date).toLocaleString();note.append(body,time);host.append(note)});document.querySelector("#note-count").textContent=String(notes.length).padStart(2,"0")+" NOTES"}
+document.querySelector("#note-form").addEventListener("submit",event=>{event.preventDefault();const input=document.querySelector("#note-input"),text=input.value.trim();if(!text)return;notes.unshift({text,date:new Date().toISOString()});notes=notes.slice(0,12);try{localStorage.setItem(key,JSON.stringify(notes))}catch(e){}input.value="";renderNotes()});renderNotes();
+if(window.lucide)lucide.createIcons();
