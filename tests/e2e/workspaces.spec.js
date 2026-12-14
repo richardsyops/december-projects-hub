@@ -7,7 +7,7 @@ test("Hub and seven workspaces load without browser errors", async ({ page }) =>
 });
 for (const route of routes.slice(1)) {
   test(route + " creates and persists a record; theme and mobile layout work", async ({ page }) => {
-    const errors = []; page.on("pageerror", error => errors.push(error.message));
+    const errors = []; page.on("pageerror", error => errors.push(error.message)); page.on("console", message => { if (message.type() === "error") errors.push(message.text()); });
     await page.goto("/"); await page.evaluate(r => { location.hash = "#/" + r; }, route);
     const form = page.locator("form[data-form]");
     const textInput = form.locator('input[type="text"]').first();
