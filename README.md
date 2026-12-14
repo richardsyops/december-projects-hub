@@ -1,20 +1,43 @@
 # December Product Lab
 
-Independent product showcase and launcher for the December build season.
+A browser-only product hub with seven interactive workspaces. No backend, account system, database, or application API is required. Records are stored in the current browser with `localStorage`.
 
-## Local preview
-From the parent folder containing all repositories, run `python3 -m http.server 8000` and open `http://localhost:8000/december-projects-hub/`. Product links resolve to sibling folders automatically on localhost.
+## Run locally
 
-## GitHub Pages routing
-The launcher detects GitHub Pages and routes products to `https://richardsyops.github.io/<repository>/`. Edit the `LAB_CONFIG` block at the top of `js/app.js` if the owner or Pages domain changes. Set `mode` to `local` or `pages` to override detection.
+```bash
+npm install
+npm run dev
+```
 
-## Features
-- Eight cards, including the Product Lab itself.
-- Working category filters, live search and keyboard shortcut (/).
-- Persistent light/dark theme toggle.
-- CSS-built product preview art and Lucide icons.
-- Local build notes saved in browser storage.
-- Responsive, keyboard-accessible layouts and reduced-motion support.
+Open the Vite URL printed in the terminal. The app is also a static site and can be deployed to GitHub Pages, Vercel, or Netlify.
 
-## Boundaries
-Progress labels describe the current roadmap. Directory notes are browser-local; no remote database or multi-user sync is connected.
+## Workspaces
+
+- **GATHER** — create events, manage guests and RSVP state, create group polls and vote.
+- **MyYear** — capture dated memories and milestone tags, then open a year-in-review summary.
+- **SpendWise** — record Naira income and expenses, calculate cash flow, and review category budget indicators.
+- **CreatorHub** — manage tasks through Ideas, In Progress, and Ready, with due dates and deliverable checklists.
+- **QueueLess** — issue local tickets, calculate position and estimated wait, and call the next ticket.
+- **SkillForge** — create learning tracks, track project checklist completion, and print a proof card.
+- **CivicPulse** — report neighbourhood issues, update status, toggle support votes, and add comments.
+
+The Hub directory shows live local record counts and SpendWise balance. Export / Import JSON and Reset Demo controls are available from the workspace toolbar.
+
+## Verification
+
+```bash
+npm run typecheck
+npm test -- --run
+npm run build
+npx playwright install chromium
+npm run e2e
+```
+
+Vitest covers seeded local persistence, Naira balance math, queue counts, reset behavior and directory filtering. Playwright covers the Hub and seven product routes, create/edit/reload flows, theme switching and a mobile viewport. GitHub Actions runs the same checks on pushes and pull requests.
+
+## Data and privacy boundaries
+
+- All records remain in the browser's localStorage for this site and device.
+- JSON export/import is the backup and transfer mechanism; no cloud sync or shared user accounts exist.
+- Queue tickets, RSVP tallies, community votes and comments are local simulations, not connected to real service providers or municipal systems.
+- The current budget categories are sample indicators; edit and extend them as the SpendWise budgeting model is developed.
