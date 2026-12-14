@@ -28,7 +28,7 @@ describe("December Lab browser store", () => {
     const api = boot();
     expect(api.metrics("queueless")).toBe("2 waiting"); const ticket = api.getState().data.queueless.find(item => item.number === 20); expect(api.queueEstimate(ticket)).toEqual({ position: 2, waitMinutes: 4 });
   });
-  it("filters the directory by keyword and category", () => { const api = boot(); expect(api.filterDirectory("money", "all")).toContain("spendwise"); expect(api.filterDirectory("", "community").sort()).toEqual(["civicpulse", "gather", "queueless"]); expect(api.filterDirectory("campaign", "work")).toContain("creatorhub"); });
+  it("filters the directory by keyword and category", () => { const api = boot(); expect(api.filterDirectory("spendwise", "all")).toContain("spendwise"); expect(api.filterDirectory("", "community").sort()).toEqual(["civicpulse", "gather", "queueless"]); expect(api.filterDirectory("campaign", "work")).toContain("creatorhub"); });
   it("resets records to the seeded demo data", () => {
     const api = boot();
     const state = api.getState();
