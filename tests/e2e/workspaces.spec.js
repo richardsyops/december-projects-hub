@@ -2,7 +2,7 @@ import { test, expect } from "@playwright/test";
 const routes = ["directory", "gather", "myyear", "spendwise", "creatorhub", "queueless", "skillforge", "civicpulse"];
 test("Hub and seven workspaces load without browser errors", async ({ page }) => {
   const errors = []; page.on("pageerror", error => errors.push(error.message)); page.on("console", message => { if (message.type() === "error") errors.push(message.text()); });
-  for (const route of routes) { await page.goto("/"); await page.evaluate(r => { location.hash = "#/" + r; }, route); await expect(page.locator("#ws-root")).toBeVisible(); if (route !== "directory") await expect(page.locator(".ws-main h1")).toBeVisible(); }
+  for (const route of routes) { await page.goto("/", { waitUntil: "domcontentloaded" }); await page.evaluate(r => { location.hash = "#/" + r; }, route); await expect(page.locator("#ws-root")).toBeVisible(); if (route !== "directory") await expect(page.locator(".ws-main h1")).toBeVisible(); }
   expect(errors).toEqual([]);
 });
 for (const route of routes.slice(1)) {
