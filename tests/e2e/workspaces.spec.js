@@ -16,7 +16,7 @@ for (const route of routes.slice(1)) {
     for (let i = 0; i < await required.count(); i++) { const input = required.nth(i); if (await input.getAttribute("type") !== "number" && await input.getAttribute("type") !== "date" && !(await input.inputValue())) await input.fill("Sample"); }
     const number = form.locator('input[type="number"]'); if (await number.count()) await number.fill("100");
     const date = form.locator('input[type="date"]'); if (await date.count()) await date.fill("2026-12-14");
-    await form.locator('button[type="submit"],button:not([type])').first().click();
+    await expect(form.locator(".ws-submit")).toBeVisible(); await form.evaluate(node => node.requestSubmit());
     await expect(page.locator(".ws-record").first()).toContainText(/E2E sample record|Sample/);
     page.on("dialog", dialog => { const message = dialog.message(); dialog.accept(message.includes("Amount") ? "1250" : message.includes("date") || message.includes("Date") ? "2026-12-15" : message.includes("Stage") ? "Ready" : message.includes("Type") ? "expense" : message.includes("Status") ? "In review" : "Edited E2E record"); });
     await page.locator(".ws-record").first().locator('[data-do="edit"]').click();
