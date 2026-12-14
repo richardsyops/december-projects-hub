@@ -5,7 +5,7 @@ const localMode=LAB_CONFIG.mode==="local"||(LAB_CONFIG.mode==="auto"&&local);
 const route=repo=>localMode?LAB_CONFIG.localSiblingPath+repo+"/":LAB_CONFIG.pagesRoot+repo+"/";
 document.querySelectorAll("[data-product-link]").forEach(a=>a.href=route(a.dataset.productLink));
 const root=document.documentElement,themeButton=document.querySelector(".theme-toggle"),themeKey="product-lab-theme";
-let theme="dark";try{theme=localStorage.getItem(themeKey)||"dark"}catch(e){}root.dataset.theme=theme==="light"?"light":"dark";
+let theme="light";try{theme=localStorage.getItem(themeKey)||"light"}catch(e){}root.dataset.theme=theme==="light"?"light":"dark";
 function paintTheme(){const light=root.dataset.theme==="light";themeButton.setAttribute("aria-label",light?"Switch to dark theme":"Switch to light theme");themeButton.innerHTML='<i data-lucide="'+(light?"moon":"sun")+'"></i>';if(window.lucide)lucide.createIcons()}
 themeButton.addEventListener("click",()=>{root.dataset.theme=root.dataset.theme==="dark"?"light":"dark";try{localStorage.setItem(themeKey,root.dataset.theme)}catch(e){}paintTheme()});paintTheme();
 const cards=[...document.querySelectorAll(".product")],filters=[...document.querySelectorAll("[data-filter]")],search=document.querySelector("#search");let selected="all";
