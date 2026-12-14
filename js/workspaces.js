@@ -10,7 +10,7 @@ skillforge:{name:"SkillForge",desc:"Learning tracks, project checklists and proo
 civicpulse:{name:"CivicPulse",desc:"Neighbourhood issue reports, status updates and neighbour comments.",fields:[["title","Issue"],["neighbourhood","Neighbourhood"],["status","Status"],["description","Details"]],seed:[{id:"p1",title:"Streetlight outage",neighbourhood:"Oke-Ado",status:"In review",description:"The light near the junction has been off.",votes:12,comments:["I reported this last week too."]}]}
 };
 const clone=x=>JSON.parse(JSON.stringify(x)),fresh=()=>Object.fromEntries(Object.keys(defs).map(k=>[k,clone(defs[k].seed)]));
-let state;try{state=JSON.parse(localStorage.getItem(KEY)||"null")}catch{}if(!state||!state.data)state={data:fresh()};
+let state;try{state=JSON.parse(localStorage.getItem(KEY)||"null")}catch{}if(!state||!state.data)state={data:fresh()};if(!localStorage.getItem(KEY)){try{localStorage.setItem(KEY,JSON.stringify(state))}catch{}}
 const esc=x=>String(x==null?"":x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const uid=()=>Math.random().toString(36).slice(2,10),cash=n=>"₦"+Number(n||0).toLocaleString("en-NG");
 function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch{alert("Browser storage is full. Export a backup and clear old data.")}}
