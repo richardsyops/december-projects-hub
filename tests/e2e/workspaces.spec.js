@@ -22,7 +22,7 @@ for (const route of routes.slice(1)) {
     await page.locator(".ws-record").first().locator('[data-do="edit"]').click();
     await expect(page.locator(".ws-record").first()).toContainText("Edited E2E record");
     await page.reload(); await page.evaluate(r => { location.hash = "#/" + r; }, route);
-    await expect(page.locator(".ws-record").first()).toBeVisible();
+    await expect(page.locator(".ws-record").first()).toContainText("Edited E2E record");
     await page.locator('[data-do="theme"]').click();
     await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
     await page.setViewportSize({ width: 390, height: 844 });
