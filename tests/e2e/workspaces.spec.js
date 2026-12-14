@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
 const routes = ["directory", "gather", "myyear", "spendwise", "creatorhub", "queueless", "skillforge", "civicpulse"];
 test("Hub and seven workspaces load without browser errors", async ({ page }) => {
-  const errors = []; page.on("pageerror", error => errors.push(error.message));
+  const errors = []; page.on("pageerror", error => errors.push(error.message)); page.on("console", message => { if (message.type() === "error") errors.push(message.text()); });
   for (const route of routes) { await page.goto("/"); await page.evaluate(r => { location.hash = "#/" + r; }, route); await expect(page.locator("#ws-root")).toBeVisible(); if (route !== "directory") await expect(page.locator(".ws-main h1")).toBeVisible(); }
   expect(errors).toEqual([]);
 });
@@ -18,7 +18,7 @@ for (const route of routes.slice(1)) {
     const date = form.locator('input[type="date"]'); if (await date.count()) await date.fill("2026-12-14");
     await form.locator("button[type="submit"],button:not([type])").first().click();
     await expect(page.locator(".ws-record").first()).toContainText(/E2E sample record|Sample/);
-    page.once("dialog", dialog => dialog.accept("Edited E2E record"));
+    page.on("dialog", dialog => { const message = dialog.message(); dialog.accept(message.includes("Amount") ? "1250" : message.includes("date") || message.includes("Date") ? "2026-12-15" : message.includes("Stage") ? "Ready" : message.includes("Type") ? "expense" : message.includes("Status") ? "In review" : "Edited E2E record"); });
     await page.locator(".ws-record").first().locator('[data-do="edit"]').click();
     await expect(page.locator(".ws-record").first()).toContainText("Edited E2E record");
     await page.reload(); await page.evaluate(r => { location.hash = "#/" + r; }, route);
