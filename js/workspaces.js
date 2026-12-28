@@ -11,7 +11,7 @@ civicpulse:{name:"CivicPulse",desc:"Neighbourhood issue reports, status updates 
 };
 const clone=x=>JSON.parse(JSON.stringify(x)),fresh=()=>Object.fromEntries(Object.keys(defs).map(k=>[k,clone(defs[k].seed)]));
 const defaultState=()=>({data:fresh(),budgets:[{id:"b1",category:"Food",limit:45000},{id:"b2",category:"Transport",limit:25000},{id:"b3",category:"Subscriptions",limit:15000}],goals:[{id:"sg1",title:"New laptop",target:900000,saved:180000}],counters:[true,true]});
-function validDate(value){if(typeof value!=="string"||!/^\\d{4}-\\d{2}-\\d{2}$/.test(value))return false;const date=new Date(value+"T00:00:00.000Z");return !Number.isNaN(date.getTime())&&date.toISOString().slice(0,10)===value}
+function validDate(value){if(typeof value!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(value))return false;const date=new Date(value+"T00:00:00.000Z");return !Number.isNaN(date.getTime())&&date.toISOString().slice(0,10)===value}
 function validRecord(k,x){
  if(!x||typeof x!=="object"||Array.isArray(x)||typeof x.id!=="string"||!x.id.trim())return false;
  const text=value=>typeof value==="string"&&value.trim().length>0;
