@@ -37,3 +37,27 @@ describe("December Lab browser store", () => {
     expect(api.getState().data.gather).toHaveLength(1);
   });
 });
+
+describe("December Lab backup validation", () => {
+  it("accepts a complete export from the current workspace store", () => {
+    const api = boot();
+    const backup = { version: 1, ...api.getState() };
+    const restored = api.validateBackup(backup);
+    expect(Object.keys(restored.data)).toHaveLength(7);
+    expect(restored.budgets.length).toBeGreaterThan(0);
+    expect(restored.goals.length).toBeGreaterThan(0);
+    expect(restored.counters).toEqual([true, true]);
+  });
+  it("rejects malformed records instead of importing them", () => {
+    const api = boot();
+    const backup = { version: 1, ...api.getState() };
+    backup.data.spendwise[0].amount = -1;
+    expect(() => api.validateBackup(backup)).toThrow("Invalid SpendWise records");
+  });
+  it("rejects backups with missing workspace collections", () => {
+    const api = boot();
+    const backup = { version: 1, ...api.getState() };
+    delete backup.data.civicpulse;
+    expect(() => api.validateBackup(backup)).toThrow("Invalid CivicPulse records");
+  });
+});

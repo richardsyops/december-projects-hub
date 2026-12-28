@@ -8,7 +8,8 @@
     "build": "vite build",
     "typecheck": "tsc --noEmit --allowJs --checkJs false --skipLibCheck --target ES2020 --module ESNext --moduleResolution bundler --lib DOM,ES2020 js/app.js js/workspaces.js",
     "test": "vitest run",
-    "e2e": "playwright test"
+    "e2e": "playwright test",
+    "check": "npm run typecheck && npm test && npm run build && npm run e2e"
   },
   "devDependencies": {
     "@playwright/test": "^1.57.0",
